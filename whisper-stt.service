@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenClaw Whisper STT Server
+After=network.target
+
+[Service]
+Type=simple
+User=emad
+WorkingDirectory=/home/emad/code/openclaw-whisper-stt
+Environment="PATH=/home/emad/code/openclaw-whisper-stt/.venv/bin:/usr/bin"
+Environment="WHISPER_MODEL=large-v3"
+Environment="WHISPER_DEVICE=cuda"
+Environment="WHISPER_COMPUTE_TYPE=float16"
+Environment="WHISPER_PORT=8200"
+ExecStart=/home/emad/code/openclaw-whisper-stt/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

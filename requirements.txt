@@ -1,0 +1,11 @@
+# Core dependencies
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.6
+
+# Whisper
+faster-whisper>=1.0.0
+
+# CUDA support (adjust version as needed)
+# torch is installed separately with CUDA support:
+# pip install torch --index-url https://download.pytorch.org/whl/cu128
