@@ -186,7 +186,51 @@ async def transcribe_simple(
     language: Optional[str] = Form(None),
 ):
     """Simple transcription endpoint - returns JSON with text."""
-    return await transcribe_audio(file=file, language=language, response_format="json")
+    try:
+        whisper_model = load_model()
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"Model not available: {e}")
+
+    # Save uploaded file to temp location
+    suffix = os.path.splitext(file.filename or ".wav")[1]
+    try:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            content = await file.read()
+            tmp.write(content)
+            tmp_path = tmp.name
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Failed to read audio file: {e}")
+
+    try:
+        logger.info(f"Transcribing: {file.filename}, language={language}")
+
+        # Transcribe with VAD for cleaner results
+        segments, info = whisper_model.transcribe(
+            tmp_path,
+            language=language,
+            temperature=0.0,
+            vad_filter=True,
+            vad_parameters=dict(min_silence_duration_ms=500),
+        )
+
+        # Collect segments
+        segment_list = list(segments)
+        full_text = " ".join([seg.text.strip() for seg in segment_list])
+
+        logger.info(f"Transcription complete: {len(full_text)} chars, language={info.language}")
+
+        return {"text": full_text}
+
+    except Exception as e:
+        logger.error(f"Transcription failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Transcription failed: {e}")
+
+    finally:
+        # Cleanup temp file
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
 
 
 def format_timestamp(seconds: float, srt: bool = False) -> str:
