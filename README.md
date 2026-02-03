@@ -95,6 +95,25 @@ sudo systemctl enable --now whisper-stt
 
 This server provides a drop-in replacement for OpenAI's Whisper API. Configure OpenClaw to use `http://localhost:8200` as your STT endpoint.
 
+## OpenClaw Skill
+
+The `skill/` directory contains helper scripts for OpenClaw integration:
+
+```bash
+# Transcribe local file
+./skill/transcribe.sh audio.ogg
+
+# Transcribe with language hint
+./skill/transcribe.sh audio.ogg ar
+
+# Transcribe Matrix voice message
+MATRIX_HOMESERVER=https://matrix.example.com \
+MATRIX_ACCESS_TOKEN=syt_xxx \
+./skill/transcribe-matrix.sh mxc://matrix.example.com/abc123
+```
+
+See [skill/SKILL.md](skill/SKILL.md) for full documentation.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE)

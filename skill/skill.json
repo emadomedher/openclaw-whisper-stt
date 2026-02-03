@@ -1,0 +1,28 @@
+{
+  "name": "whisper-stt",
+  "version": "1.0.0",
+  "description": "Local speech-to-text transcription using faster-whisper",
+  "author": "OpenClaw Contributors",
+  "license": "MIT",
+  "repository": "https://github.com/emadomedher/openclaw-whisper-stt",
+  "keywords": ["stt", "speech-to-text", "whisper", "transcription", "voice"],
+  "requires": {
+    "services": ["whisper-stt"]
+  },
+  "scripts": {
+    "transcribe": "./transcribe.sh",
+    "transcribe-matrix": "./transcribe-matrix.sh"
+  },
+  "environment": {
+    "WHISPER_URL": {
+      "default": "http://localhost:8200",
+      "description": "Whisper STT server URL"
+    },
+    "MATRIX_HOMESERVER": {
+      "description": "Matrix homeserver URL (for Matrix voice messages)"
+    },
+    "MATRIX_ACCESS_TOKEN": {
+      "description": "Matrix access token (for Matrix voice messages)"
+    }
+  }
+}
